@@ -2,22 +2,19 @@ import React, { useState } from "react";
 import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
 
-const ProductCard = ({ product, onAddToCart, theme = "light" }) => {
-  // Ensure at least one variant option
+function ProductCard({ product, onAddToCart, theme = "light" }) {
   const variantsArray =
     product.variants && product.variants.length > 0
       ? product.variants
-      : ["Default"];
+      : ["Standard"];
 
   const [selectedVariant, setSelectedVariant] = useState(variantsArray[0]);
   const [isHovered, setIsHovered] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(true);
   const navigate = useNavigate();
 
-  const isInStock =
-    product.inStock === true ||
-    (product.stockCount !== undefined && product.stockCount > 0) ||
-    (product.rating?.count !== undefined && product.rating.count > 0);
+  // Use stockCount > 0 to determine if in stock
+  const isInStock = product.stockCount === undefined || product.stockCount > 0;
 
   const handleAddToCart = () => {
     onAddToCart(product, selectedVariant);
@@ -32,22 +29,17 @@ const ProductCard = ({ product, onAddToCart, theme = "light" }) => {
       className={`card h-100 border-0 shadow-sm ${isHovered ? "shadow" : ""} ${
         theme === "dark" ? "bg-dark text-light" : ""
       }`}
-      style={{
-        transition: "all 0.2s ease",
-        width: "100%", // responsive width
-      }}
+      style={{ transition: "all 0.2s ease", width: "100%" }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       aria-labelledby={`product-title-${product.id}`}
     >
-      {/* Sale Badge */}
       {product.isOnSale && (
         <div className="position-absolute top-0 end-0 m-1">
           <span className="badge bg-danger py-1 px-2 fs-6">SALE</span>
         </div>
       )}
 
-      {/* Product Image */}
       <div className="position-relative bg-light ratio ratio-1x1">
         {isImageLoading && (
           <div className="position-absolute top-50 start-50 translate-middle d-flex justify-content-center align-items-center w-100 h-100">
@@ -77,9 +69,7 @@ const ProductCard = ({ product, onAddToCart, theme = "light" }) => {
         />
       </div>
 
-      {/* Card Body */}
       <div className="card-body d-flex flex-column p-2">
-        {/* Title */}
         <h3
           id={`product-title-${product.id}`}
           className="card-title fw-semibold mb-2 lh-sm fs-6 fs-md-5"
@@ -88,7 +78,6 @@ const ProductCard = ({ product, onAddToCart, theme = "light" }) => {
           {product.title}
         </h3>
 
-        {/* Rating */}
         {product.rating && (
           <div className="d-flex align-items-center mb-2">
             <div
@@ -114,7 +103,6 @@ const ProductCard = ({ product, onAddToCart, theme = "light" }) => {
           </div>
         )}
 
-        {/* Price */}
         <div className="d-flex align-items-baseline mb-2">
           <span
             className={`fw-bold fs-5 me-2 ${
@@ -130,7 +118,6 @@ const ProductCard = ({ product, onAddToCart, theme = "light" }) => {
           )}
         </div>
 
-        {/* Variant Selector - Always visible */}
         <div className="mb-3">
           <select
             value={selectedVariant}
@@ -145,7 +132,6 @@ const ProductCard = ({ product, onAddToCart, theme = "light" }) => {
           </select>
         </div>
 
-        {/* View Item Button */}
         <button
           onClick={handleViewItem}
           className="btn btn-outline-secondary btn-sm mb-2 fs-6 py-1"
@@ -153,7 +139,6 @@ const ProductCard = ({ product, onAddToCart, theme = "light" }) => {
           View Item
         </button>
 
-        {/* Add to Cart Button */}
         <button
           onClick={handleAddToCart}
           disabled={!isInStock}
@@ -173,7 +158,7 @@ const ProductCard = ({ product, onAddToCart, theme = "light" }) => {
       </div>
     </article>
   );
-};
+}
 
 ProductCard.propTypes = {
   product: PropTypes.shape({
@@ -181,7 +166,6 @@ ProductCard.propTypes = {
     title: PropTypes.string.isRequired,
     image: PropTypes.string.isRequired,
     price: PropTypes.number.isRequired,
-    inStock: PropTypes.bool,
     stockCount: PropTypes.number,
     variants: PropTypes.arrayOf(PropTypes.string),
     rating: PropTypes.shape({

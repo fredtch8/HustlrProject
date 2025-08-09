@@ -18,6 +18,8 @@ import {
   Checkout,
   PageNotFound,
 } from "./pages";
+import WalletDemo from "./pages/WalletDemo";
+import AiDemo from "./ai/app";
 import ScrollToTop from "./components/ScrollToTop";
 import { Toaster } from "react-hot-toast";
 
@@ -38,6 +40,8 @@ root.render(
           <Route path="/checkout" element={<Checkout />} />
           <Route path="*" element={<PageNotFound />} />
           <Route path="/product/*" element={<PageNotFound />} />
+          <Route path="/wallet-demo" element={<WalletDemo />} />
+          <Route path="/ai-demo" element={<AiDemo />} />
         </Routes>
       </Provider>
     </ScrollToTop>
